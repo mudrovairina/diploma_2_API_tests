@@ -1,0 +1,6 @@
+USER_ALREADY_EXISTS = "User already exists"
+MISSING_FIELDS = "Email, password and name are required fields"
+INVALID_CREDENTIALS = "email or password are incorrect"
+ORDER_MISSING_INGREDIENTS = "Ingredient ids must be provided"
+ORDER_INVALID_HASH = "Internal Server Error"
+ORDER_UNAUTHORIZED = "You should be authorised"
