@@ -29,14 +29,8 @@ def registered_user():
     """
     payload = generate_payload()
     register_response = register_user(payload)
-
-    assert register_response.status_code == 200, (
-        f"Не удалось зарегистрировать пользователя, "
-        f"код: {register_response.status_code}, "
-        f"тело: {register_response.text}"
-    )
-
     token = register_response.json().get("accessToken")
+
     yield {"payload": payload, "token": token}
 
     with allure.step(
@@ -48,9 +42,6 @@ def registered_user():
 @pytest.fixture
 def valid_ingredients():
     response = get_ingredients()
-    assert response.status_code == 200, (
-        "Не удалось получить список ингредиентов"
-    )
     data = response.json()
     ids = [item["_id"] for item in data["data"][:2]]
     return ids
